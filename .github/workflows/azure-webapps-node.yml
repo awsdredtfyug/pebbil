@@ -31,13 +31,16 @@ jobs:
         run: flutter config --enable-windows-desktop
 
       - name: Install dependencies
+        working-directory: PEBBIL_link_flutter
         run: flutter pub get
 
       - name: Build Launcher
+        working-directory: PEBBIL_link_flutter
         run: flutter build windows --release
 
       - name: Upload Launcher
         uses: actions/upload-artifact@v4
         with:
           name: PEBBIL-Launcher
-          path: build/windows/x64/runner/Release/
+          path: PEBBIL_link_flutter/build/windows/x64/runner/Release/
+          if-no-files-found: error
