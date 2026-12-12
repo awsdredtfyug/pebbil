@@ -597,7 +597,7 @@ class _SmoothScrollPhysics extends ScrollPhysics {
   }
 }
 
-enum LauncherTab { home, library, mods, stats, backend, general }
+enum LauncherTab { home, library, stats, backend, general }
 
 enum _ModsInstalledFilter { all, installed, recent }
 
@@ -685,7 +685,6 @@ enum SettingsSection {
   appearance,
   dataManagement,
   startup,
-  credits,
   support,
 }
 
@@ -1853,7 +1852,6 @@ class _LauncherScreenState extends State<LauncherScreen>
       await _loadSettings();
       await _loadDllPresets();
       await _loadThemePresets();
-      await _loadInstalledMods();
       await _loadLauncherContent();
       await _reconcileInstallState();
       // Repair anything a download interrupted by a previous close/crash left
@@ -1904,9 +1902,6 @@ class _LauncherScreenState extends State<LauncherScreen>
       unawaited(
         _checkForBundledDllDefaultUpdates(silent: true, forceRefresh: false),
       );
-      // Load the mod catalog in the background so the Mods nav can flag
-      // available updates without the user opening the tab first.
-      unawaited(_loadModsLibrary(silentRefreshToast: true));
       if (currentLauncherVersion.isNotEmpty &&
           _installState.lastSeenLauncherVersion != currentLauncherVersion) {
         _installState = _installState.copyWith(
@@ -10016,22 +10011,6 @@ class _LauncherScreenState extends State<LauncherScreen>
                                   unawaited(_openUrl(_PEBBILLinkDiscordInvite)),
                               icon: const Icon(Icons.discord_rounded, size: 18),
                               label: 'Support',
-                            ),
-                            aboutActionButton(
-                              onPressed: () {
-                                Navigator.of(dialogContext).pop();
-                                unawaited(
-                                  _switchMenu(
-                                    LauncherTab.general,
-                                    settingsSection: SettingsSection.support,
-                                  ),
-                                );
-                              },
-                              icon: const Icon(
-                                Icons.auto_awesome_rounded,
-                                size: 18,
-                              ),
-                              label: 'Credits',
                             ),
                           ],
                         ),
@@ -22520,14 +22499,6 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
           ),
         ],
       ),
-      LauncherTab.mods => Text(
-        'Mods',
-        style: TextStyle(
-          fontSize: 52,
-          fontWeight: FontWeight.w700,
-          color: _onSurface(context, 0.95),
-        ),
-      ),
       LauncherTab.stats => Text(
         'Stats',
         style: TextStyle(
@@ -25409,13 +25380,6 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
             onTap: () => unawaited(_switchMenu(LauncherTab.backend)),
           ),
           (
-            key: 'mods',
-            label: 'Mods',
-            icon: Icons.extension_rounded,
-            selected: _tab == LauncherTab.mods,
-            onTap: () => unawaited(_switchMenu(LauncherTab.mods)),
-          ),
-          (
             key: 'stats',
             label: 'Stats',
             icon: Icons.bar_chart_rounded,
@@ -25784,7 +25748,6 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
     final child = switch (_tab) {
       LauncherTab.home => _homeTab(),
       LauncherTab.library => _libraryTab(),
-      LauncherTab.mods => _modsTab(),
       LauncherTab.stats => _statsTab(),
       LauncherTab.backend => _backendTab(),
       LauncherTab.general => _generalTab(),
@@ -25815,7 +25778,6 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
     return switch (_tab) {
       LauncherTab.home => 'Browsing Homepage',
       LauncherTab.library => 'Browsing Library',
-      LauncherTab.mods => 'Browsing Mods',
       LauncherTab.stats => 'Reviewing Stats',
       LauncherTab.backend => 'Configuring Backend',
       LauncherTab.general => 'Editing Settings',
@@ -25896,9 +25858,6 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
     final previousTab = _tab;
     final previousContentTabId = _selectedContentTabId;
     final normalizedContentTabId = (contentTabId ?? '').trim();
-    if (tab == LauncherTab.mods && previousTab != LauncherTab.mods) {
-      _resetModsCardEntranceAnimations();
-    }
     setState(() {
       if (tab == LauncherTab.general && previousTab != LauncherTab.general) {
         _settingsReturnTab = previousTab;
@@ -25923,9 +25882,6 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
       unawaited(
         _checkForBundledDllDefaultUpdates(silent: true, forceRefresh: false),
       );
-    }
-    if (tab == LauncherTab.mods) {
-      unawaited(_loadModsLibrary());
     }
     _syncLibraryActionsNudgePulse();
     _syncLauncherDiscordPresence();
@@ -27676,9 +27632,7 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
   Widget _modsTab() {
     if (!_modsLoading && _modsLibrary.isEmpty && _modsLoadError.isEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && _tab == LauncherTab.mods) {
-          unawaited(_loadModsLibrary());
-        }
+        // Mods are disabled.
       });
     }
 
@@ -27797,7 +27751,7 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _menuItemEntrance(
-          menuKey: LauncherTab.mods,
+          menuKey: LauncherTab.general,
           index: 0,
           child: _glass(
             radius: 24,
@@ -27835,7 +27789,7 @@ foreach (\$process in Get-CimInstance Win32_Process -Filter \$candidateFilter) {
         const SizedBox(height: 14),
         Expanded(
           child: _menuItemEntrance(
-            menuKey: LauncherTab.mods,
+            menuKey: LauncherTab.general,
             index: 1,
             child: _glass(
               radius: 24,
@@ -36514,7 +36468,6 @@ foreach ($app in $appPaths) {
             ),
           ],
         );
-      case SettingsSection.credits:
       case SettingsSection.support:
         const credits = <_CreditProfileData>[
           _CreditProfileData(
@@ -36630,40 +36583,6 @@ foreach ($app in $appPaths) {
                   label: const Text('Open Launcher Logs'),
                 ),
               ],
-            ),
-            const SizedBox(height: 24),
-            Text('Credits', style: sectionTitleStyle),
-            const SizedBox(height: 12),
-            Text(
-              'PEBBIL Link was developed through open-source work. These people and projects provided core foundations for the launcher, dlls, etc.',
-              style: TextStyle(color: _onSurface(context, 0.78), height: 1.45),
-            ),
-            const SizedBox(height: 18),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                const spacing = 16.0;
-                final maxWidth = constraints.maxWidth;
-                final columns = maxWidth >= 1180
-                    ? 4
-                    : maxWidth >= 820
-                    ? 2
-                    : 1;
-                final cardWidth = columns == 1
-                    ? maxWidth
-                    : (maxWidth - ((columns - 1) * spacing)) / columns;
-
-                return Wrap(
-                  spacing: spacing,
-                  runSpacing: spacing,
-                  children: [
-                    for (final credit in credits)
-                      SizedBox(
-                        width: cardWidth,
-                        child: _creditProfileCard(credit),
-                      ),
-                  ],
-                );
-              },
             ),
           ],
         );
