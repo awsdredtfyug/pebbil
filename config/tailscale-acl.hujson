@@ -1,5 +1,5 @@
 // =============================================================================
-// ATLAS Network — Tailscale access policy (REFERENCE COPY ONLY)
+// PEBBIL Network — Tailscale access policy (REFERENCE COPY ONLY)
 // =============================================================================
 //
 //   !!! THIS FILE DOES NOTHING ON ITS OWN. NOTHING READS IT AT RUNTIME. !!!
@@ -11,8 +11,8 @@
 //       https://login.tailscale.com/admin/acls/file
 //
 //   Paste it, press "Save", and fix up the operator identity below FIRST
-//   (see "group:atlas-admins") or you will lock yourself out of your own
-//   devices. Read that note in full: being in group:atlas-admins does NOT give
+//   (see "group:PEBBIL-admins") or you will lock yourself out of your own
+//   devices. Read that note in full: being in group:PEBBIL-admins does NOT give
 //   you admin reach from a PC that joined through the launcher, because the
 //   tag on that PC replaces your user identity. Nothing in the launcher, the
 //   network-gate Worker, or CI applies this file. Whenever you change it here,
@@ -25,11 +25,11 @@
 //
 //     { "action": "accept", "src": ["*"], "dst": ["*:*"] }
 //
-// That means every ATLAS player's node can reach EVERY OTHER PLAYER'S ENTIRE PC
+// That means every PEBBIL player's node can reach EVERY OTHER PLAYER'S ENTIRE PC
 // on every port — SMB/file shares (445), RDP (3389), WinRM (5985), local dev
 // servers, printers, everything. Players are anonymous strangers from Discord,
 // not colleagues. The "acls" block below REPLACES that allow-all with the three
-// rules ATLAS actually needs (two player-to-player port rules plus the operator
+// rules PEBBIL actually needs (two player-to-player port rules plus the operator
 // escape hatch; ICMP needs no rule of its own — see below). Do not re-add the
 // allow-all rule.
 //
@@ -42,12 +42,12 @@
 // symbol or literal on each line is the real anchor: if a number no longer
 // lands on the quoted text, search for the text, don't assume the port changed.
 // -----------------------------------------------------------------------------
-// TCP 3551  LawinServer / "ATLAS Backend" HTTP backend.
-//           - atlas_link_flutter/assets/backend/lawinserver/index.js:28-29
+// TCP 3551  LawinServer / "PEBBIL Backend" HTTP backend.
+//           - PEBBIL_link_flutter/assets/backend/lawinserver/index.js:28-29
 //               const port = process.env.PORT || 3551;  -> express.listen(port)
-//           - atlas_link_flutter/lib/main.dart:725
+//           - PEBBIL_link_flutter/lib/main.dart:725
 //               static const int defaultBackendPort = 3551;   (BackendProxyRouting)
-//           - atlas_link_flutter/lib/main.dart:41288  remoteBackendPort: 3551
+//           - PEBBIL_link_flutter/lib/main.dart:41288  remoteBackendPort: 3551
 //               (the shipped LauncherSettings defaults)
 //           Crosses the mesh: main.dart:16463 _useMeshPeerAsRemoteBackend()
 //           points remoteBackendHost at peer.tailscaleIp (main.dart:16470) and
@@ -56,15 +56,15 @@
 //           that host:port over TCP.
 //
 // TCP 5595  Neonite V2 HTTP backend (the other embedded backend choice).
-//           - atlas_link_flutter/assets/backend/neonite_v2/app.js:74-75
+//           - PEBBIL_link_flutter/assets/backend/neonite_v2/app.js:74-75
 //               sails.lift({ port: 5595, ... })
-//           - atlas_link_flutter/lib/main.dart:815
+//           - PEBBIL_link_flutter/lib/main.dart:815
 //               EmbeddedBackendType.neoniteV2.defaultPort => 5595
 //           Same remote-backend path as 3551 — a player hosting Neonite hands
 //           out <tailscale-ip>:5595.
 //
 // UDP 7777  Fortnite game server (the actual match traffic).
-//           - atlas_link_flutter/lib/main.dart:1080
+//           - PEBBIL_link_flutter/lib/main.dart:1080
 //               static const int _defaultGameServerPort = 7777;
 //           - It is UDP, not TCP: main.dart:11254-11268 _pingGameServerPort()
 //               uses RawDatagramSocket.bind(...) + socket.send(...) to probe it.
@@ -82,8 +82,8 @@
 //           "If traffic is allowed for a given pair of IP addresses, then ICMP
 //           will also be allowed."  (Syntax reference for the tailnet policy
 //           file, https://tailscale.com/docs/reference/syntax/policy-file)
-//           Because the two rules below already allow tag:atlas-mesh ->
-//           tag:atlas-mesh traffic, `ping <peer-ip>` and `tailscale ping`
+//           Because the two rules below already allow tag:PEBBIL-mesh ->
+//           tag:PEBBIL-mesh traffic, `ping <peer-ip>` and `tailscale ping`
 //           between player nodes already work. Do not add a "proto": "icmp"
 //           rule to "acls" — it is undocumented syntax and may be rejected on
 //           save. Do not "fix" that by dropping the proto field either: a rule
@@ -104,7 +104,7 @@
 //   UDP 15009 — advertised as "BEACONPORT_i" in the fake session payload
 //             (lawinserver/structure/matchmaking.js:59) but no code in this repo
 //             connects to it, so it stays shut. IF (and only if) joins start
-//             failing at the beacon step, add "tag:atlas-mesh:15009" to the UDP
+//             failing at the beacon step, add "tag:PEBBIL-mesh:15009" to the UDP
 //             rule below — do not add it pre-emptively.
 //
 // IF PLAYERS CHANGE THEIR PORTS: both are user-editable in launcher settings —
@@ -113,18 +113,18 @@
 // A player who moves off the defaults will be blocked by this policy until the
 // new port is added here. That is the intended trade-off; widen it explicitly.
 //
-// TAG NAME: "tag:atlas-mesh" is not arbitrary — it is exactly what the gate
+// TAG NAME: "tag:PEBBIL-mesh" is not arbitrary — it is exactly what the gate
 // Worker stamps on every key it mints. The literal appears in FOUR places, and
 // renaming it anywhere means renaming it in all four:
-//   1. network-gate/wrangler.toml:41  TAILSCALE_TAG = "tag:atlas-mesh"
+//   1. network-gate/wrangler.toml:41  TAILSCALE_TAG = "tag:PEBBIL-mesh"
 //   2. network-gate/src/worker.js:1081, inside mintTailscaleKey() (declared at
 //        :1076) — the tag actually stamped onto each minted auth key:
-//        const tag = (env.TAILSCALE_TAG || 'tag:atlas-mesh').trim();
+//        const tag = (env.TAILSCALE_TAG || 'tag:PEBBIL-mesh').trim();
 //   3. network-gate/src/worker.js:1116, inside tailscaleDevices() (declared at
 //        :1114) — the filter that decides which devices the admin panel can
 //        see, kick and ban, and which ones the banned-IP sweep can remove.
 //        SAME default string, second occurrence:
-//        const tag = (env.TAILSCALE_TAG || 'tag:atlas-mesh').trim();
+//        const tag = (env.TAILSCALE_TAG || 'tag:PEBBIL-mesh').trim();
 //   4. this file (tagOwners + every src/dst below).
 // Miss #3 and the mint keeps working while the admin panel and the banned-IP
 // sweep silently see zero devices — i.e. bans stop being enforced with no error
@@ -144,10 +144,10 @@
   //
   //   *** READ THIS — group membership does NOT follow you onto a tagged PC ***
   //
-  // The last ACL rule gives group:atlas-admins access to everything, but that
+  // The last ACL rule gives group:PEBBIL-admins access to everything, but that
   // rule matches a DEVICE only if the device still carries your user identity.
-  // Any PC that joined the mesh through the ATLAS launcher does not: the gate
-  // Worker mints a key tagged tag:atlas-mesh, and per Tailscale's docs
+  // Any PC that joined the mesh through the PEBBIL launcher does not: the gate
+  // Worker mints a key tagged tag:PEBBIL-mesh, and per Tailscale's docs
   // "Applying a tag to a device removes any user-based authentication" and
   // "The identity used for any Tailscale connection by a tagged device is the
   // set of tags assigned to the device."
@@ -161,10 +161,10 @@
   //   (a) BEST — use a device that is NOT tagged. Install Tailscale on your
   //       admin machine and sign in normally (`tailscale up`, browser login,
   //       no key from the launcher). That device carries your user identity,
-  //       so it matches group:atlas-admins and the last rule applies. Do not
+  //       so it matches group:PEBBIL-admins and the last rule applies. Do not
   //       join that machine through the launcher; if you already did, open
   //       Admin console -> Machines -> that device -> ... -> Edit ACL tags and
-  //       remove tag:atlas-mesh, then re-authenticate it as yourself.
+  //       remove tag:PEBBIL-mesh, then re-authenticate it as yourself.
   //   (b) Name the specific device instead. Uncomment the "hosts" block and the
   //       matching ACL rule at the bottom of "acls" and put that machine's
   //       100.x address in. src accepts a Tailscale IP or a host alias, and an
@@ -174,13 +174,13 @@
   //       stable across one — only pin an address on a machine you joined
   //       yourself and intend to keep. Option (a) needs no maintenance;
   //       prefer it.
-  // Either way, keep group:atlas-admins filled in and correct: it is what makes
+  // Either way, keep group:PEBBIL-admins filled in and correct: it is what makes
   // option (a) work, and it is checked on save.
   //
   // NOTE: an ACL can never lock you out of the admin console itself, so a
   // mistake here is always fixable from https://login.tailscale.com/admin/acls.
   "groups": {
-    "group:atlas-admins": [
+    "group:PEBBIL-admins": [
       "REPLACE-ME@example.com",
     ],
   },
@@ -190,29 +190,29 @@
   // ---------------------------------------------------------------------------
   // "hosts" maps a human-friendly name to a Tailscale IP or CIDR, and that name
   // is usable as an ACL "src". Matching by address is the only way to give admin
-  // reach to a machine that carries tag:atlas-mesh, because the tag has replaced
+  // reach to a machine that carries tag:PEBBIL-mesh, because the tag has replaced
   // its user identity. Uncomment this together with the last rule in "acls", and
   // use the device's real 100.x address from Admin console -> Machines.
   // "hosts": {
-  //   "atlas-operator-pc": "100.101.102.103",
+  //   "PEBBIL-operator-pc": "100.101.102.103",
   // },
 
   // ---------------------------------------------------------------------------
-  // Who may attach tag:atlas-mesh to a device.
+  // Who may attach tag:PEBBIL-mesh to a device.
   // ---------------------------------------------------------------------------
   // The gate Worker's Tailscale OAuth client mints auth keys carrying this tag,
   // so the tag MUST be listed here or every mint 4xx's and nobody can join.
   // An OAuth client is authorized by having the tag in its own scope
   // (Admin console -> Trust credentials -> edit the OAuth client -> devices:core
-  // write, tag tag:atlas-mesh — see network-gate/wrangler.toml:56-59) plus this
+  // write, tag tag:PEBBIL-mesh — see network-gate/wrangler.toml:56-59) plus this
   // entry.
   // "autogroup:admin" = any tailnet admin, which covers an OAuth client created
-  // by an admin; group:atlas-admins is listed too so the named operator(s) can
+  // by an admin; group:PEBBIL-admins is listed too so the named operator(s) can
   // tag devices by hand for testing.
   "tagOwners": {
-    "tag:atlas-mesh": [
+    "tag:PEBBIL-mesh": [
       "autogroup:admin",
-      "group:atlas-admins",
+      "group:PEBBIL-admins",
     ],
   },
 
@@ -225,20 +225,20 @@
     // Used when someone picks a peer as their remote backend.
     {
       "action": "accept",
-      "src": ["tag:atlas-mesh"],
+      "src": ["tag:PEBBIL-mesh"],
       "proto": "tcp",
       "dst": [
-        "tag:atlas-mesh:3551",
-        "tag:atlas-mesh:5595",
+        "tag:PEBBIL-mesh:3551",
+        "tag:PEBBIL-mesh:5595",
       ],
     },
 
     // Players -> players: the game server itself. UDP only.
     {
       "action": "accept",
-      "src": ["tag:atlas-mesh"],
+      "src": ["tag:PEBBIL-mesh"],
       "proto": "udp",
-      "dst": ["tag:atlas-mesh:7777"],
+      "dst": ["tag:PEBBIL-mesh:7777"],
     },
 
     // NO ICMP RULE HERE ON PURPOSE. ping / `tailscale ping` between player
@@ -250,27 +250,27 @@
     // Operator escape hatch: full access to the whole tailnet, so you can debug
     // and run your own machines.
     // THIS ONLY MATCHES UNTAGGED DEVICES SIGNED IN AS A MEMBER OF THE GROUP.
-    // A PC that joined through the ATLAS launcher carries tag:atlas-mesh, which
+    // A PC that joined through the PEBBIL launcher carries tag:PEBBIL-mesh, which
     // replaces its user identity, so this rule will NOT match it — see the long
-    // note on group:atlas-admins at the top of this file for the two fixes.
+    // note on group:PEBBIL-admins at the top of this file for the two fixes.
     // To narrow this (recommended once things are stable), replace "*:*" with
-    // the specific destinations you need, e.g. ["tag:atlas-mesh:*"]. To hand a
-    // second person admin reach, add their login to group:atlas-admins above
+    // the specific destinations you need, e.g. ["tag:PEBBIL-mesh:*"]. To hand a
+    // second person admin reach, add their login to group:PEBBIL-admins above
     // rather than adding a rule here.
     {
       "action": "accept",
-      "src": ["group:atlas-admins"],
+      "src": ["group:PEBBIL-admins"],
       "dst": ["*:*"],
     },
 
-    // Option (b) from the group:atlas-admins note — admin reach from one named
+    // Option (b) from the group:PEBBIL-admins note — admin reach from one named
     // machine, matched by address so a tag cannot shadow it. Uncomment BOTH
     // this rule and the "hosts" block above, and put the real 100.x address in.
     // Leave it commented out unless you are actually using it; an unused
     // allow-all-from-a-stale-address is a liability, not a safety net.
     // {
     //   "action": "accept",
-    //   "src": ["atlas-operator-pc"],
+    //   "src": ["PEBBIL-operator-pc"],
     //   "dst": ["*:*"],
     // },
   ],
@@ -290,24 +290,24 @@
   // ---------------------------------------------------------------------------
   "tests": [
     {
-      "src": "tag:atlas-mesh",
+      "src": "tag:PEBBIL-mesh",
       "proto": "tcp",
       "accept": [
-        "tag:atlas-mesh:3551",
-        "tag:atlas-mesh:5595",
+        "tag:PEBBIL-mesh:3551",
+        "tag:PEBBIL-mesh:5595",
       ],
       // The whole reason this file exists: no lateral movement into a player's
       // SMB shares or Remote Desktop.
       "deny": [
-        "tag:atlas-mesh:445",
-        "tag:atlas-mesh:3389",
-        "tag:atlas-mesh:5985",
+        "tag:PEBBIL-mesh:445",
+        "tag:PEBBIL-mesh:3389",
+        "tag:PEBBIL-mesh:5985",
       ],
     },
     {
-      "src": "tag:atlas-mesh",
+      "src": "tag:PEBBIL-mesh",
       "proto": "udp",
-      "accept": ["tag:atlas-mesh:7777"],
+      "accept": ["tag:PEBBIL-mesh:7777"],
     },
   ],
 }

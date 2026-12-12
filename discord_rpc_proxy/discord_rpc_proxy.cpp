@@ -1,8 +1,8 @@
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 
-#ifndef ATLAS_LAUNCHER_VERSION
-#define ATLAS_LAUNCHER_VERSION "unknown"
+#ifndef PEBBIL_LAUNCHER_VERSION
+#define PEBBIL_LAUNCHER_VERSION "unknown"
 #endif
 
 #include <atomic>
@@ -69,13 +69,13 @@ constexpr wchar_t kForwardLibraryName[] = L"discord-rpc-original.dll";
 // Edit these strings. Empty string means "keep the original value".
 constexpr char kOverrideApplicationId[] = "1465348345122914335";
 constexpr char kMainDetailsLine[] = "Playing Fortnite";
-constexpr char kAtlasLargeImageKey[] = "atlas-icon";
-constexpr char kAtlasSmallImageKey[] = "fortnite-logo";
+constexpr char kPEBBILLargeImageKey[] = "PEBBIL-icon";
+constexpr char kPEBBILSmallImageKey[] = "fortnite-logo";
 constexpr char kLargeImageHoverText[] =
-    "@cipherfps (v" ATLAS_LAUNCHER_VERSION ")";
+    "@cipherfps (v" PEBBIL_LAUNCHER_VERSION ")";
 constexpr char kBuildHoverPrefix[] = "Build ";
-constexpr char kDiscordButtonLabel[] = "ATLAS Discord";
-constexpr char kDiscordButtonUrl[] = "https://discord.gg/GqgakxU6bm";
+constexpr char kDiscordButtonLabel[] = "PEBBIL Discord";
+constexpr char kDiscordButtonUrl[] = "https://discord.gg/2PM6zqPKFd";
 
 HMODULE gSelfModule = nullptr;
 HMODULE gForwardModule = nullptr;
@@ -254,7 +254,7 @@ class DiscordIpcClient {
     std::ostringstream payload;
     payload << "{\"cmd\":\"SET_ACTIVITY\",\"args\":{\"pid\":"
             << static_cast<unsigned long>(GetCurrentProcessId())
-            << ",\"activity\":" << activityJson << "},\"nonce\":\"atlas-"
+            << ",\"activity\":" << activityJson << "},\"nonce\":\"PEBBIL-"
             << nonce << "\"}";
     return payload.str();
   }
@@ -302,14 +302,14 @@ std::wstring BuildLogPath() {
   wchar_t tempPath[MAX_PATH] = {};
   const DWORD tempLen = GetTempPathW(MAX_PATH, tempPath);
   if (tempLen == 0 || tempLen >= MAX_PATH) {
-    return L"atlas_discord_rpc_proxy.log";
+    return L"PEBBIL_discord_rpc_proxy.log";
   }
 
   std::wstring fullPath(tempPath, tempLen);
   if (!fullPath.empty() && fullPath.back() != L'\\' && fullPath.back() != L'/') {
     fullPath.push_back(L'\\');
   }
-  fullPath.append(L"atlas_discord_rpc_proxy.log");
+  fullPath.append(L"PEBBIL_discord_rpc_proxy.log");
   return fullPath;
 }
 
@@ -811,9 +811,9 @@ extern "C" __declspec(dllexport) void __cdecl Discord_UpdatePresence(
   patched.state = gPatchedStateStorage.c_str();
   patched.details = kMainDetailsLine;
   patched.largeImageKey =
-      OverrideOrOriginal(patched.largeImageKey, kAtlasLargeImageKey);
+      OverrideOrOriginal(patched.largeImageKey, kPEBBILLargeImageKey);
   patched.smallImageKey =
-      OverrideOrOriginal(patched.smallImageKey, kAtlasSmallImageKey);
+      OverrideOrOriginal(patched.smallImageKey, kPEBBILSmallImageKey);
   patched.largeImageText = kLargeImageHoverText;
   patched.smallImageText = gDetectedVersionTag.c_str();
 

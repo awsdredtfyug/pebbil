@@ -1,7 +1,7 @@
-# Cloudflare Worker config for the ATLAS Network Gate.
+# Cloudflare Worker config for the PEBBIL Network Gate.
 # Deploy with:  npx wrangler deploy   (or paste src/worker.js into the dashboard)
 
-name = "atlas-network-gate"
+name = "PEBBIL-network-gate"
 main = "src/worker.js"
 compatibility_date = "2024-11-01"
 
@@ -33,12 +33,12 @@ crons = ["* * * * *"]
 
 # Non-secret config (safe to commit). Secrets are set separately — see below.
 [vars]
-WORKER_PUBLIC_URL = "https://atlas-network-gate.atlas-ogfortnite.workers.dev"
+WORKER_PUBLIC_URL = "https://PEBBIL-network-gate.PEBBIL-ogfortnite.workers.dev"
 DISCORD_GUILD_ID = "1469866169635962884"
 DISCORD_REQUIRED_ROLE_ID = "1470097278785290240"  # must have this role to join
 DISCORD_MIN_ACCOUNT_AGE_DAYS = "7"   # reject Discord accounts newer than 7 days
 TAILSCALE_TAILNET = "-"              # "-" = the OAuth client's own tailnet
-TAILSCALE_TAG = "tag:atlas-mesh"
+TAILSCALE_TAG = "tag:PEBBIL-mesh"
 KEY_EXPIRY_SECONDS = "300"           # minted key is unusable after 5 minutes
 RATE_LIMIT_SECONDS = "60"            # min seconds between keys per Discord account
 ADMIN_DISCORD_IDS = "313400412050817027,829001261100957747"  # comma-separated Discord user IDs allowed into /admin; empty = admin panel disabled
@@ -54,7 +54,7 @@ ADMIN_DISCORD_IDS = "313400412050817027,829001261100957747"  # comma-separated D
 #   1. Discord dev portal -> OAuth2 -> add a second redirect URI:
 #      <WORKER_PUBLIC_URL>/admin/callback
 #   2. Tailscale admin console -> Trust credentials -> edit the existing OAuth
-#      client -> add scope devices:core (write) with tag tag:atlas-mesh
+#      client -> add scope devices:core (write) with tag tag:PEBBIL-mesh
 #      (scopes are editable since Oct 2025; without this, the kick/ban device
 #      removal calls 403).
 #   3. Fill in ADMIN_DISCORD_IDS above.

@@ -1,6 +1,6 @@
 # Discord RPC Proxy DLL
 
-This folder contains a proxy `discord-rpc.dll` for ATLAS.
+This folder contains a proxy `discord-rpc.dll` for PEBBIL.
 
 ## What It Does
 
@@ -13,8 +13,8 @@ This folder contains a proxy `discord-rpc.dll` for ATLAS.
 In `discord_rpc_proxy.cpp`, update these constants:
 
 - `kMainDetailsLine`
-- `kAtlasLargeImageKey`
-- `kAtlasSmallImageKey`
+- `kPEBBILLargeImageKey`
+- `kPEBBILSmallImageKey`
 - `kLargeImageHoverText`
 - `kBuildHoverPrefix`
 - `kDiscordButtonLabel`
@@ -25,9 +25,9 @@ Notes:
 
 - The details line is set to `Playing Fortnite`.
 - The state line is generated as `In Lobby` or `In-Game` from detected presence signals.
-- Large-image hover text is fixed (`ATLAS Link` by default).
+- Large-image hover text is fixed (`PEBBIL Link` by default).
 - Small-image hover text is `vX.XX` (parsed from the build folder name), otherwise `Unknown Version`.
-- A clickable Rich Presence button is sent as `ATLAS Discord` -> `https://discord.gg/GqgakxU6bm`.
+- A clickable Rich Presence button is sent as `PEBBIL Discord` -> `https://discord.gg/2PM6zqPKFd`.
 - Both image keys must exist as assets on the Discord application in use.
 
 ## Build
@@ -45,15 +45,15 @@ The build script auto-detects Visual Studio C++ Build Tools with `vswhere` when
 That outputs:
 
 - `discord_rpc_proxy/build/discord-rpc.dll`
-- `atlas_link_flutter/assets/dlls/discord-rpc.dll` (copied automatically)
+- `PEBBIL_link_flutter/assets/dlls/discord-rpc.dll` (copied automatically)
 
-## Runtime Behavior In Atlas
+## Runtime Behavior In PEBBIL
 
-On launch, ATLAS now:
+On launch, PEBBIL now:
 
 1. Backs up each build's original DLL as `discord-rpc-original.dll` (once).
 2. Copies the custom `discord-rpc.dll` into:
 
 `FortniteGame\Binaries\ThirdParty\Discord\Win64`
 
-If backup is missing but custom DLL is already present, ATLAS skips that build to avoid breaking forwarding.
+If backup is missing but custom DLL is already present, PEBBIL skips that build to avoid breaking forwarding.

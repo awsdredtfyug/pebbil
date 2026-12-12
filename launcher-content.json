@@ -7,38 +7,38 @@
     "heroRotationSeconds": 5,
     "slides": [
       {
-        "image": "https://raw.githubusercontent.com/cipherfps/ATLAS-Link/main/atlas_link_flutter/assets/images/spotlight/Intangible%26Juks.png",
+        "image": "https://raw.githubusercontent.com/cipherfps/PEBBIL-Link/main/PEBBIL_link_flutter/assets/images/spotlight/Intangible%26Juks.png",
         "imageFit": "cover",
         "category": "SPOTLIGHT SUBMISSION",
         "title": "Airplanes",
-        "description": "Airplanes - Intangible & Juks (Parts were made with ATLAS!)",
+        "description": "Airplanes - Intangible & Juks (Parts were made with PEBBIL!)",
         "buttonLabel": "Watch Video",
         "buttonUrl": "https://www.youtube.com/watch?v=zLmmVZMrs1w"
       },
       {
-        "image": "https://raw.githubusercontent.com/cipherfps/ATLAS-Link/refs/heads/main/atlas_link_flutter/assets/images/atlas_banner_v2.png",
+        "image": "https://raw.githubusercontent.com/cipherfps/PEBBIL-Link/refs/heads/main/PEBBIL_link_flutter/assets/images/PEBBIL_banner_v2.png",
         "imageFit": "cover",
         "category": "LAUNCHER",
-        "title": "ATLAS",
-        "description": "ATLAS is the new era of OGFN. Built with a clean UI and user experience. Enjoy your stay.",
-        "buttonLabel": "Open ATLAS Link GitHub",
-        "buttonUrl": "https://github.com/cipherfps/ATLAS-Link"
+        "title": "PEBBIL",
+        "description": "PEBBIL is the new era of OGFN. Built with a clean UI and user experience. Enjoy your stay.",
+        "buttonLabel": "Open PEBBIL Link GitHub",
+        "buttonUrl": "https://github.com/cipherfps/PEBBIL-Link"
       },
       {
-        "image": "https://raw.githubusercontent.com/cipherfps/ATLAS-Link/main/atlas_link_flutter/assets/images/discord.webp",
+        "image": "https://raw.githubusercontent.com/cipherfps/PEBBIL-Link/main/PEBBIL_link_flutter/assets/images/discord.webp",
         "imageFit": "cover",
         "category": "COMMUNITY",
-        "title": "ATLAS Discord",
-        "description": "Join the ATLAS discord for more resources, news and updates!",
-        "buttonLabel": "Join ATLAS Discord",
-        "buttonUrl": "https://discord.gg/GqgakxU6bm"
+        "title": "PEBBIL Discord",
+        "description": "Join the PEBBIL discord for more resources, news and updates!",
+        "buttonLabel": "Join PEBBIL Discord",
+        "buttonUrl": "https://discord.gg/2PM6zqPKFd"
       },
       {
-        "image": "https://raw.githubusercontent.com/cipherfps/ATLAS-Link/refs/heads/main/atlas_link_flutter/assets/images/atlas_apps.png",
+        "image": "https://raw.githubusercontent.com/cipherfps/PEBBIL-Link/refs/heads/main/PEBBIL_link_flutter/assets/images/PEBBIL_apps.png",
         "imageFit": "contain",
         "category": "SPOTLIGHT SUBMISSION",
-        "title": "ATLAS Tutorial",
-        "description": "Watch this YouTube tutorial to learn how to use ATLAS, made by Mineluke (@mineluke)!",
+        "title": "PEBBIL Tutorial",
+        "description": "Watch this YouTube tutorial to learn how to use PEBBIL, made by Mineluke (@mineluke)!",
         "buttonLabel": "Watch Video",
         "buttonUrl": "https://www.youtube.com/watch?v=C3pRAjzELzI"
       }

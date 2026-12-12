@@ -1,12 +1,12 @@
-ATLAS Link Attribution License v1.0
+PEBBIL Link Attribution License v1.0
 
-Copyright (c) 2026 cipherfps and ATLAS Link contributors.
+Copyright (c) 2026 cipherfps and PEBBIL Link contributors.
 
-This license applies to the ATLAS Link project files, documentation, branding,
-and original changes made by the ATLAS Link contributors, except where another
+This license applies to the PEBBIL Link project files, documentation, branding,
+and original changes made by the PEBBIL Link contributors, except where another
 license, notice, or copyright statement applies.
 
-ATLAS Link is a fork of Reboot Launcher by Auties00. Third-party projects,
+PEBBIL Link is a fork of Reboot Launcher by Auties00. Third-party projects,
 libraries, embedded backends, dependencies, assets, and inherited source code
 remain subject to their own licenses and copyright holders. Nothing in this
 license removes or replaces those rights.
@@ -17,18 +17,18 @@ subject to all of the following conditions:
 1. Attribution must be preserved.
 
    Any public copy, fork, modified version, release, installer, website, or
-   repository based on ATLAS Link must keep visible credit to ATLAS Link and its
+   repository based on PEBBIL Link must keep visible credit to PEBBIL Link and its
    contributors, and must keep credit to Reboot Launcher and Auties00 where that
    credit already appears.
 
 2. Rebranding must not hide origin.
 
    You may customize names, logos, UI, assets, and branding, but you may not
-   distribute a substantially similar version of ATLAS Link in a way that hides
-   that it is based on ATLAS Link. Public redistributions must include a clear
+   distribute a substantially similar version of PEBBIL Link in a way that hides
+   that it is based on PEBBIL Link. Public redistributions must include a clear
    notice such as:
 
-     "Based on ATLAS Link by cipherfps and contributors."
+     "Based on PEBBIL Link by cipherfps and contributors."
 
    This notice must appear in at least one reasonably visible location, such as
    the README, release page, website, installer notes, credits screen, or about
@@ -37,13 +37,13 @@ subject to all of the following conditions:
 3. Do not imply endorsement.
 
    You may not claim that your modified version is official, endorsed,
-   sponsored, or maintained by the ATLAS Link contributors unless you have
+   sponsored, or maintained by the PEBBIL Link contributors unless you have
    written permission.
 
 4. Keep license and notices.
 
    This license file and any copyright, credit, or notice files included with
-   ATLAS Link must remain included in source distributions. Binary or installer
+   PEBBIL Link must remain included in source distributions. Binary or installer
    distributions must include this license or provide an accessible link to it.
 
 5. Third-party licenses still apply.

@@ -12,12 +12,12 @@ Desktop.ini
 
 # Local/reference folders
 .refs/
-.tmp_atlas_backend/
+.tmp_PEBBIL_backend/
 node_modules/
-!atlas_link_flutter/assets/backend/neonite_v2/node_modules/
-!atlas_link_flutter/assets/backend/neonite_v2/node_modules/**
-!atlas_link_flutter/assets/backend/lawinserver/node_modules/
-!atlas_link_flutter/assets/backend/lawinserver/node_modules/**
+!PEBBIL_link_flutter/assets/backend/neonite_v2/node_modules/
+!PEBBIL_link_flutter/assets/backend/neonite_v2/node_modules/**
+!PEBBIL_link_flutter/assets/backend/lawinserver/node_modules/
+!PEBBIL_link_flutter/assets/backend/lawinserver/node_modules/**
 
 # Logs / temp
 *.log
@@ -29,12 +29,12 @@ dist/
 coverage/
 
 # Flutter desktop project outputs
-atlas_link_flutter/.dart_tool/
-atlas_link_flutter/.flutter-plugins-dependencies
-atlas_link_flutter/.pub/
-atlas_link_flutter/.pub-cache/
-atlas_link_flutter/build/
-atlas_link_flutter/windows/flutter/ephemeral/
-atlas_link_flutter/windows/flutter/generated_plugin_registrant.cc
-atlas_link_flutter/windows/flutter/generated_plugin_registrant.h
-atlas_link_flutter/windows/flutter/generated_plugins.cmake
+PEBBIL_link_flutter/.dart_tool/
+PEBBIL_link_flutter/.flutter-plugins-dependencies
+PEBBIL_link_flutter/.pub/
+PEBBIL_link_flutter/.pub-cache/
+PEBBIL_link_flutter/build/
+PEBBIL_link_flutter/windows/flutter/ephemeral/
+PEBBIL_link_flutter/windows/flutter/generated_plugin_registrant.cc
+PEBBIL_link_flutter/windows/flutter/generated_plugin_registrant.h
+PEBBIL_link_flutter/windows/flutter/generated_plugins.cmake

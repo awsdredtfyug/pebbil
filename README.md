@@ -1,16 +1,16 @@
 <p align="center">
-  <img width="1920" height="1080" alt="ATLAS Banner" src="https://github.com/user-attachments/assets/23883b15-d35d-427b-93ac-d50e3aa2ea72" />
+  <img width="1920" height="1080" alt="PEBBIL Banner" src="https://github.com/user-attachments/assets/23883b15-d35d-427b-93ac-d50e3aa2ea72" />
 </p>
 
-# ATLAS Link
+# PEBBIL Link
 
-ATLAS Link is an enhanced OGFN launcher built around a clean desktop experience and quality-of-life features for running and organizing Fortnite builds.
+PEBBIL Link is an enhanced OGFN launcher built around a clean desktop experience and quality-of-life features for running and organizing Fortnite builds.
 
 ## Credits
 
-- [Auties00](https://github.com/Auties00) - ATLAS Link is a fork of [Reboot Launcher](https://github.com/Auties00/Reboot-Launcher).
-- [Lawin0129](https://github.com/Lawin0129) - LawinServer that is packaged with ATLAS as an embedded backend.
-- [HybridFNBR](https://github.com/HybridFNBR) - NeoNiteV2 that is also packaged with ATLAS as an embedded backend.
+- [Auties00](https://github.com/Auties00) - PEBBIL Link is a fork of [Reboot Launcher](https://github.com/Auties00/Reboot-Launcher).
+- [Lawin0129](https://github.com/Lawin0129) - LawinServer that is packaged with PEBBIL as an embedded backend.
+- [HybridFNBR](https://github.com/HybridFNBR) - NeoNiteV2 that is also packaged with PEBBIL as an embedded backend.
 
 ## Features
 
@@ -68,7 +68,7 @@ ATLAS Link is an enhanced OGFN launcher built around a clean desktop experience 
 
 ### Stats
 
-- Track total ATLAS playtime.
+- Track total PEBBIL playtime.
 - Track playtime per imported build.
 - Search tracked builds.
 - Sort by highest or lowest tracked time.
@@ -88,8 +88,8 @@ ATLAS Link is an enhanced OGFN launcher built around a clean desktop experience 
 ## Project Layout
 
 ```text
-ATLAS-Link/
-+-- atlas_link_flutter/          Flutter desktop app
+PEBBIL-Link/
++-- PEBBIL_link_flutter/          Flutter desktop app
 |   +-- lib/main.dart             Main launcher UI and app logic
 |   +-- assets/backend/           Embedded backend assets
 |   +-- assets/dlls/              Bundled DLL assets
@@ -98,7 +98,7 @@ ATLAS-Link/
 +-- discord_rpc_proxy/           Discord RPC proxy build output/source
 +-- installer/                   Inno Setup installer script
 +-- build-installer.cmd          Full setup builder
-+-- launch-atlas-link.cmd        Run/build/analyze helper
++-- launch-PEBBIL-link.cmd        Run/build/analyze helper
 +-- update-notes.md              Release notes copied into builds
 ```
 
@@ -116,9 +116,9 @@ ATLAS-Link/
 ### Clone And Install
 
 ```powershell
-git clone https://github.com/cipherfps/ATLAS-Link.git
-cd ATLAS-Link
-cd atlas_link_flutter
+git clone https://github.com/cipherfps/PEBBIL-Link.git
+cd PEBBIL-Link
+cd PEBBIL_link_flutter
 flutter pub get
 ```
 
@@ -127,35 +127,35 @@ flutter pub get
 From the repository root:
 
 ```powershell
-.\launch-atlas-link.cmd
+.\launch-PEBBIL-link.cmd
 ```
 
 Or from the Flutter project folder:
 
 ```powershell
-cd atlas_link_flutter
+cd PEBBIL_link_flutter
 flutter run -d windows
 ```
 
 ### Analyze And Test
 
 ```powershell
-.\launch-atlas-link.cmd analyze
+.\launch-PEBBIL-link.cmd analyze
 
-cd atlas_link_flutter
+cd PEBBIL_link_flutter
 flutter test
 ```
 
 ### Build A Windows Release
 
 ```powershell
-.\launch-atlas-link.cmd build
+.\launch-PEBBIL-link.cmd build
 ```
 
 This builds the Flutter Windows release, compiles embedded backend wrappers, and copies `update-notes.md` plus backend assets into the release output.
 
 The build command also rebuilds the bundled Discord RPC proxy DLL and copies it
-to `atlas_link_flutter/assets/dlls/discord-rpc.dll`.
+to `PEBBIL_link_flutter/assets/dlls/discord-rpc.dll`.
 
 ### Build The Setup Installer
 
@@ -165,30 +165,30 @@ to `atlas_link_flutter/assets/dlls/discord-rpc.dll`.
 
 The installer script:
 
-- Resolves the app version from `atlas_link_flutter/pubspec.yaml`.
+- Resolves the app version from `PEBBIL_link_flutter/pubspec.yaml`.
 - Rebuilds the bundled Discord RPC proxy DLL.
 - Builds embedded backend executables.
 - Runs `flutter clean`.
 - Builds the Windows release.
 - Stages release files and assets.
 - Bundles the VC++ redistributable.
-- Compiles `dist/ATLAS Link Setup-<version>.exe` with Inno Setup.
+- Compiles `dist/PEBBIL Link Setup-<version>.exe` with Inno Setup.
 
 ### Versioning
 
 Update both of these when preparing a launcher release:
 
-- `atlas_link_flutter/pubspec.yaml`
-- `_launcherVersion` and `_launcherBuildLabel` in `atlas_link_flutter/lib/main.dart`
+- `PEBBIL_link_flutter/pubspec.yaml`
+- `_launcherVersion` and `_launcherBuildLabel` in `PEBBIL_link_flutter/lib/main.dart`
 
 Then rebuild the setup installer.
 
 ## Notes
 
-ATLAS Link is intended for OGFN launcher workflows and local build management. Keep any third-party build archives, backend projects, and DLL tools credited and distributed according to their own terms.
+PEBBIL Link is intended for OGFN launcher workflows and local build management. Keep any third-party build archives, backend projects, and DLL tools credited and distributed according to their own terms.
 
 ## License
 
-ATLAS Link uses a custom attribution license. You can use, modify, and distribute the project, but public forks, releases, installers, and rebrands must keep visible credit to ATLAS Link and its contributors. See [LICENSE](LICENSE) for the full terms.
+PEBBIL Link uses a custom attribution license. You can use, modify, and distribute the project, but public forks, releases, installers, and rebrands must keep visible credit to PEBBIL Link and its contributors. See [LICENSE](LICENSE) for the full terms.
 
 Third-party projects and inherited code remain under their own licenses and copyright holders.

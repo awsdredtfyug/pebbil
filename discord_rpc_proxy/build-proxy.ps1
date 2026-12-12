@@ -5,7 +5,7 @@ $ErrorActionPreference = "Stop"
 
 function Write-Step {
   param([string]$Message)
-  Write-Host "[ATLAS Discord RPC] $Message" -ForegroundColor Cyan
+  Write-Host "[PEBBIL Discord RPC] $Message" -ForegroundColor Cyan
 }
 
 function Find-VsWhere {
@@ -79,8 +79,8 @@ $buildDir = Join-Path $scriptDir "build"
 $sourceFile = Join-Path $scriptDir "discord_rpc_proxy.cpp"
 $defFile = Join-Path $scriptDir "discord-rpc.def"
 $outputDll = Join-Path $buildDir "discord-rpc.dll"
-$assetDll = Join-Path $repoRoot "atlas_link_flutter\assets\dlls\discord-rpc.dll"
-$versionSource = Join-Path $repoRoot "atlas_link_flutter\lib\main.dart"
+$assetDll = Join-Path $repoRoot "PEBBIL_link_flutter\assets\dlls\discord-rpc.dll"
+$versionSource = Join-Path $repoRoot "PEBBIL_link_flutter\lib\main.dart"
 $launcherVersion = Get-LauncherVersion -VersionSource $versionSource
 $escapedLauncherVersion = $launcherVersion.Replace("\", "\\").Replace('"', '\"')
 
@@ -114,7 +114,7 @@ if (-not $clCommand) {
   }
 }
 
-$defineArg = '/D"ATLAS_LAUNCHER_VERSION=\"' + $escapedLauncherVersion + '\""'
+$defineArg = '/D"PEBBIL_LAUNCHER_VERSION=\"' + $escapedLauncherVersion + '\""'
 $compileLine = @(
   "cl.exe",
   "/nologo",
