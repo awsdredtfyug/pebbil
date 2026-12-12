@@ -29,19 +29,18 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.38.9'
           channel: stable
           cache: false
 
-      - name: Check project
-        shell: pwsh
-        run: |
-          Get-ChildItem
-          if (!(Test-Path pubspec.yaml)) {
-            throw "pubspec.yaml not found"
-          }
+      - name: Check Flutter
+        run: flutter --version
 
       - name: Enable Windows
         run: flutter config --enable-windows-desktop
+
+      - name: Clean Project
+        run: flutter clean
 
       - name: Install dependencies
         run: flutter pub get
