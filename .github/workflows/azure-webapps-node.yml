@@ -11,15 +11,20 @@ jobs:
   build:
     runs-on: windows-2022
 
+    defaults:
+      run:
+        working-directory: PEBBIL_link_flutter
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Install Unzip
-        shell: powershell
+        working-directory: .
+        shell: pwsh
         run: |
           choco install unzip -y
-          echo "C:\ProgramData\chocolatey\bin" >> $env:GITHUB_PATH
+          "C:\ProgramData\chocolatey\bin" | Out-File -FilePath $env:GITHUB_PATH -Append -Encoding utf8
 
       - name: Install Flutter
         uses: subosito/flutter-action@v2
@@ -27,15 +32,21 @@ jobs:
           channel: stable
           cache: false
 
+      - name: Check project
+        shell: pwsh
+        run: |
+          Get-ChildItem
+          if (!(Test-Path pubspec.yaml)) {
+            throw "pubspec.yaml not found"
+          }
+
       - name: Enable Windows
         run: flutter config --enable-windows-desktop
 
       - name: Install dependencies
-        working-directory: PEBBIL_link_flutter
         run: flutter pub get
 
       - name: Build Launcher
-        working-directory: PEBBIL_link_flutter
         run: flutter build windows --release
 
       - name: Upload Launcher
